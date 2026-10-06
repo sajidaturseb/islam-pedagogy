@@ -68,7 +68,39 @@
 
   function setupLesson() {
     if (!current) return;
-    $('introTitle').textContent = current.title;
+    $('introTitle').textContent = current.n === 1 ? 'Ислам педагогикасы: асылы һәм максаты' : current.title;
+    if (current.n !== 1) {
+      const reading = window.READING_DATA?.[current.n];
+      const article = $('lessonReading');
+      article.replaceChildren();
+      if (!reading) {
+        article.textContent = 'Бу дәреснең тексты әзер түгел.';
+      } else {
+        const paragraph = (content, className) => {
+          const element = document.createElement('p');
+          element.textContent = content;
+          if (className) element.className = className;
+          return element;
+        };
+        const heading = content => {
+          const element = document.createElement('h2');
+          element.textContent = content;
+          return element;
+        };
+        const card = (color, title, content) => {
+          const element = document.createElement('div');
+          element.className = `reading-card ${color}`;
+          element.append(heading(title), paragraph(content));
+          return element;
+        };
+        article.append(paragraph(reading.intro, 'reading-intro'));
+        reading.sections.forEach(([title, content], index) => {
+          article.append(heading(title), paragraph(content));
+          if (index === 0) article.append(card('green', ...reading.principle));
+        });
+        article.append(card('yellow', 'Дәреснең төп фикере', reading.takeaway));
+      }
+    }
     if (byNumber.has(requested)) {
       document.title = `${current.n} нче дәрес — Ислам педагогикасы`;
       $('coursePill').textContent = `${current.n} нче дәрес`;
