@@ -14,6 +14,7 @@
   let startedAt = 0;
   let attemptId = '';
   let sent = false;
+  let sending = false;
   const resultsEndpoint = 'https://kxwhwmxzmtvueksyayvz.supabase.co/functions/v1/submit-pedagogy-quiz';
   const $ = id => document.getElementById(id);
   function fillGroupSelect(id, placeholder) {
@@ -186,7 +187,8 @@
     $('openPreview').textContent = openText;
     $('sendResultBtn').disabled = false;
     $('sendResultBtn').classList.add('hidden');
-    $('sendInstruction').innerHTML = '<strong>Сез тестны үттегез.</strong> Нәтиҗә укытучы журналына җибәрелә…';
+    $('sendInstruction').textContent = '';
+    $('sendInstruction').classList.add('hidden');
     $('resultSendNote').textContent = '';
     show('result');
     void sendResult();
@@ -278,10 +280,13 @@
   });
   async function sendResult() {
     const button = $('sendResultBtn');
-    if (sent || button.disabled) return;
+    if (sent || sending) return;
     button.disabled = true;
-    button.textContent = 'Җибәрелә…';
-    $('resultSendNote').textContent = 'Нәтиҗә җибәрелә, бераз көтегез.';
+    sending = true;
+    button.classList.add('hidden');
+    $('sendInstruction').textContent = '';
+    $('sendInstruction').classList.add('hidden');
+    $('resultSendNote').textContent = '';
     const score = current.questions.reduce((sum, question, index) => sum + Number(quizAnswers[index] === question.a), 0);
     const payload = {
       attemptId,
@@ -305,21 +310,24 @@
       const response = await fetch(resultsEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(15000)
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'send_failed');
       sent = true;
-      button.textContent = 'Җибәрелде';
-      $('sendInstruction').innerHTML = '<strong>Нәтиҗә җибәрелде.</strong> Ул укытучы журналында сакланды.';
-      $('resultSendNote').textContent = 'Нәтиҗә укытучы журналына җибәрелде. Башка бернәрсә эшләргә кирәкми.';
-      button.classList.add('hidden');
+      $('sendInstruction').textContent = 'Эшегез укытучы журналына теркәлде.';
+      $('sendInstruction').classList.remove('hidden');
+      $('resultSendNote').textContent = '';
     } catch {
       button.disabled = false;
       button.textContent = 'Кабат җибәрергә';
       button.classList.remove('hidden');
-      $('sendInstruction').innerHTML = '<strong>Нәтиҗә әлегә җибәрелмәде.</strong> Кабат җибәрү төймәсенә басыгыз.';
-      $('resultSendNote').textContent = 'Нәтиҗә җибәрелмәде. Интернетны тикшереп, кабат басыгыз.';
+      $('sendInstruction').textContent = 'Эшегез журналга теркәлмәде. Кабат җибәрергә кирәк.';
+      $('sendInstruction').classList.remove('hidden');
+      $('resultSendNote').textContent = '';
+    } finally {
+      sending = false;
     }
   }
   $('sendResultBtn').addEventListener('click', sendResult);
