@@ -16,8 +16,10 @@
     #studentGroup,#teacherGroup{font-weight:800;min-height:58px}#studentGroup option,#teacherGroup option{font-weight:700}
     h1,h2{overflow-wrap:anywhere}
     .lesson-reading{max-width:920px;margin:32px 0 38px;font-size:18px;line-height:1.72}.lesson-reading h2{font-size:clamp(24px,3vw,32px);margin:27px 0 10px}.lesson-reading p{margin:10px 0 16px}.lesson-reading .reading-intro{font-size:19px;color:var(--muted)}.lesson-reading .reading-card{padding:21px 25px;border-radius:16px;margin:26px 0}.lesson-reading .reading-card h2{margin-top:0}.lesson-reading .reading-card p:last-child{margin-bottom:0}.lesson-reading .reading-card.green{background:#edf8f1;border:1px solid #c7e3d2}.lesson-reading .reading-card.yellow{background:#fff8e7;border:1px solid #eedcac}.lesson-reading .reading-source{font-size:15px;color:var(--muted)}
+    .language-switch{display:flex;gap:4px;margin-left:auto;padding:4px;border:1px solid #bfa361;border-radius:999px;white-space:nowrap}.language-switch a{color:#fff;text-decoration:none;font-size:15px;font-weight:800;padding:6px 12px;border-radius:999px}.language-switch a[aria-current="page"]{background:#fff;color:var(--forest)}.language-switch a:focus-visible{outline:3px solid var(--gold)}
     @media(max-width:420px){.wrap{width:calc(100% - 16px);margin-top:8px}main{padding:24px 18px}h1{font-size:32px}h2{font-size:29px}.lesson-reading{font-size:17px}.lesson-reading .reading-card{padding:18px}}
     @media(max-width:850px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.teacher{order:-1}.top{padding:14px}.brand strong{font-size:20px}.pill{display:none}.score{grid-template-columns:1fr}main{min-height:0}}
+    @media(max-width:550px){.top{flex-wrap:wrap}.language-switch{width:100%;justify-content:center}.language-switch a{flex:1;text-align:center}}
   </style>
 </head>
 <body>
@@ -32,7 +34,7 @@
           <p class="reading-intro">Ислам педагогикасы белем бирү белән генә чикләнми. Ул кешенең алган белеме холкында һәм гамәлендә ничек чагылыш табуына да игътибар итә. Бу дәрестә «тәрбия» төшенчәсен һәм остазның төп максатын өйрәнәбез.</p>
           <h2>Тәрбия нәрсә ул</h2>
           <p>Тәрбия — укучының акылын, калебен һәм көндәлек гамәлләрен яхшылыкка юнәлтү. Укучы кагыйдәне ятлап кына калмый: ул аның мәгънәсен аңларга, тормышында кулланырга һәм кешеләр белән мөнәсәбәтендә күрсәтергә өйрәнә. Шуңа күрә остаз «нәрсәне белде?» дигән сорау белән бергә «бу белем аның карарларына ничек тәэсир итә?» дигән сорауны да куя.</p>
-          <div class="reading-card green"><h2>Коръәндәге нигез</h2><p>«Әл-Җомга» сүрәсенең 2 нче аятендә Пәйгамбәребезнең ﷺ кешеләргә аятьләрне укуы, аларны пакьләве, Китапны һәм хикмәтне өйрәтүе бергә искә алына. Бу аять белем бирү белән кешенең эчке дөньясын тәрбияләүнең үзара бәйле булуын күрсәтә.</p><p class="reading-source">Коръән, <a href="https://quran.com/62/2" target="_blank" rel="noopener noreferrer">«Әл-Җомга» сүрәсе, 62:2</a> — мәгънәсе.</p></div>
+          <div class="reading-card green"><h2>Коръәндәге нигез</h2><p>«Әл-Җомга» сүрәсенең 2 нче аятендә Пәйгамбәребезнең ﷺ кешеләргә аятьләрне укуы, аларны пакьләве, Китапны һәм хикмәтне өйрәтүе бергә искә алына. Бу аять белем бирү белән кешенең эчке дөньясын тәрбияләүнең үзара бәйле булуын күрсәтә. Кешенең эчке дөньясын пакьләүне тәрбиядә «тәзкия» дип атыйлар.</p><p class="reading-source">Коръән, <a href="https://quran.com/62/2" target="_blank" rel="noopener noreferrer">«Әл-Җомга» сүрәсе, 62:2</a> — мәгънәсе.</p></div>
           <h2>Белем гамәлгә әйләнгәндә</h2>
           <p>Мәсәлән, укучы гаделлек турында сөйләп бирә ала. Әмма ул чират көткәндә, башканы тыңлаганда һәм хата ясаган кешегә мөнәсәбәтендә дә гадел булырга омтылса, белемнең тәрбияви нәтиҗәсе күренә башлый. Үзе үтәмәгән кагыйдәне башкаларга аңлату гына җитми. Остаз моны үз үрнәге белән дә күрсәтә.</p>
           <h2>Дөнья һәм ахирәт өчен җаваплылык</h2>
@@ -48,6 +50,7 @@
       <section id="result" class="hidden"><p class="eyebrow">Дәрес тәмам</p><h1>Мәә шәә Аллаһ, син дәресне үттең!</h1><p class="lead" id="resultText"></p><div class="score"><div><strong id="scoreText"></strong><span>Дөрес җавап</span></div><div><strong id="theoryText"></strong><span>Белем</span></div><div><strong id="situationText"></strong><span>Педагогик хәл</span></div></div><div class="note">Гамәли адым: нәтиҗә балл белән генә бетми. Ачык биремдә язган фикереңне киләсе дәрестә кулланып кара.</div><h2>Ачык җавабың</h2><p class="open-preview" id="openPreview"></p><p class="result-instruction hidden" id="sendInstruction" role="status" aria-live="polite"></p><div class="actions"><button class="primary hidden" id="sendResultBtn" type="button" aria-describedby="sendInstruction">Кабат җибәрергә</button><button class="secondary" id="retryBtn" type="button">Кабат үтәргә</button></div><p class="small" id="resultSendNote" role="status" aria-live="polite"></p></section>
     </main>
   </div>
-  <script src="lessons.js?v=1"></script><script src="reading-data.js?v=20261006-3"></script><script src="app.js?v=journal-confirm-20261030"></script>
+  <script src="lessons.js?v=pedagogy-20261031b"></script><script src="reading-data.js?v=pedagogy-20261031b"></script><script src="lessons-ru.js?v=pedagogy-20261031b"></script><script src="reading-data-ru.js?v=pedagogy-20261031b"></script><script src="app.js?v=pedagogy-20261031b"></script>
 </body>
 </html>
+
